@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mallikarjun K. — Resume</title>
+  <meta name="description" content="Mallikarjun Kamlapurkar — Project Manager. Responsive interactive web resume with Three.js background.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <!-- Three.js canvas container (lazy-loaded) -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <div class="site" id="site">
+    <!-- HEADER -->
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">MK</div>
+        <div class="brand-text">
+          <div class="name">Mallikarjun Kamlapurkar</div>
+          <div class="role">Project Manager — Bengaluru / Kalaburagi</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" role="navigation" aria-label="Primary">
+        <button id="menuBtn" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navList">
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul id="navList" class="nav-list" role="menubar" aria-hidden="true">
+          <li role="none"><a role="menuitem" class="navlink" href="#hero">Home</a></li>
+          <li role="none"><a role="menuitem" class="navlink" href="#experience">Experience</a></li>
+          <li role="none"><a role="menuitem" class="navlink" href="#skills">Skills</a></li>
+          <li role="none"><a role="menuitem" class="navlink" href="#education">Education</a></li>
+          <li role="none"><a class="cta" id="downloadCv" href="resume.pdf" download="Mallikarjun_Kamlapurkar_Resume.pdf">Download CV</a></li>
+        </ul>
+
+        <div class="nav-controls">
+          <button id="themeToggle" class="icon-btn" aria-pressed="false" title="Toggle color theme">🌗</button>
+          <button id="threeToggle" class="icon-btn" aria-pressed="false" title="Toggle background effects">⚙️</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- PROFESSIONAL MOBILE PANEL (inline; pushes content) -->
+    <div id="mobilePanel" class="mobile-panel" aria-hidden="true">
+      <div class="mobile-panel-inner">
+        <div class="mobile-top-row">
+          <div class="mp-brand">
+            <div class="mp-avatar">MK</div>
+            <div>
+              <div class="mp-name">Mallikarjun K.</div>
+              <div class="mp-role">Project Manager</div>
+            </div>
+          </div>
+
+          <div class="mp-actions">
+            <a class="btn mp-btn" href="mailto:mallikarjunkamlapurkar@gmail.com" title="Email">Email</a>
+            <a class="btn mp-btn ghost" href="tel:+918431265184" title="Call">Call</a>
+          </div>
+        </div>
+
+        <nav class="mobile-links-grid" role="navigation" aria-label="Mobile links">
+          <a class="mp-link" href="#hero">Home</a>
+          <a class="mp-link" href="#experience">Experience</a>
+          <a class="mp-link" href="#skills">Skills</a>
+          <a class="mp-link" href="#education">Education</a>
+          <a class="mp-link cta" href="resume.pdf" download="Mallikarjun_Kamlapurkar_Resume.pdf">Download CV</a>
+        </nav>
+
+        <div class="mp-thumbs-row" aria-hidden="false">
+          <div class="mp-thumb" role="button" data-index="0" aria-label="Open photo 1">
+            <img loading="lazy" alt="Photo 1" src="photos/photo1-thumb.jpg">
+          </div>
+          <div class="mp-thumb" role="button" data-index="1" aria-label="Open photo 2">
+            <img loading="lazy" alt="Photo 2" src="photos/photo2-thumb.jpg">
+          </div>
+          <div class="mp-thumb" role="button" data-index="2" aria-label="Open photo 3">
+            <img loading="lazy" alt="Photo 3" src="photos/photo3-thumb.jpg">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="container" id="main" role="main">
+      <!-- HERO -->
+      <section id="hero" class="card hero" tabindex="-1" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <div class="avatar" aria-hidden="true">MK</div>
+          <h1 id="hero-title" class="hero-title">Mallikarjun Kamlapurkar</h1>
+          <p class="hero-sub">
+            Result-driven Project Manager with over 12 years 9 months of diverse experience in Sales, Marketing,
+            HR and Project Implementation. Currently leading the Grama One project under BLS International Pvt. Ltd.
+            Proven track record in channel management, team leadership, and public service delivery. Adept in strategy
+            planning, stakeholder coordination and digital platform management.
+          </p>
+
+          <div class="actions">
+            <a class="btn" href="mailto:mallikarjunkamlapurkar@gmail.com" id="emailBtn">Email</a>
+            <a class="btn ghost" href="tel:+918431265184">Call</a>
+            <a class="btn download" id="downloadCvBottom" href="resume.pdf" download="Mallikarjun_Kamlapurkar_Resume.pdf">Download CV</a>
+            <button class="btn ghost" id="contactOpen">Contact</button>
+          </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div class="hero-right gallery" aria-hidden="false">
+          <div class="gallery-stage" id="galleryStage" tabindex="0" aria-live="polite">
+            <img id="galleryMain" loading="lazy" alt="Candidate photo" src="photos/photo1.jpg">
+            <div class="gallery-caption" id="galleryCaption">Mallikarjun — Headshot</div>
+            <button class="gallery-prev" id="galleryPrev" aria-label="Previous photo">◀</button>
+            <button class="gallery-next" id="galleryNext" aria-label="Next photo">▶</button>
+          </div>
+
+          <div class="gallery-thumbs" id="galleryThumbs" aria-hidden="false">
+            <button class="gallery-thumb" data-index="0" aria-label="Show photo 1"><img loading="lazy" alt="Photo 1" src="photos/photo1-thumb.jpg"></button>
+            <button class="gallery-thumb" data-index="1" aria-label="Show photo 2"><img loading="lazy" alt="Photo 2" src="photos/photo2-thumb.jpg"></button>
+            <button class="gallery-thumb" data-index="2" aria-label="Show photo 3"><img loading="lazy" alt="Photo 3" src="photos/photo3-thumb.jpg"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="card revealable">
+        <h2>Experience</h2>
+        <div class="timeline" role="list">
+          <article class="job" role="listitem" tabindex="0">
+            <div class="job-head">
+              <div>
+                <div class="job-title">Project Manager — Grama One Project (Karnataka Govt)</div>
+                <div class="job-company">BLS International Pvt. Ltd.</div>
+              </div>
+              <div class="job-period">Jan 2024 — Jul 2025</div>
+            </div>
+            <ul>
+              <li>Led project operations implementing new initiatives and achieving service targets.</li>
+              <li>Managed field teams and stakeholder coordination for rural digital empowerment.</li>
+            </ul>
+          </article>
+
+          <article class="job" role="listitem" tabindex="0">
+            <div class="job-head">
+              <div>
+                <div class="job-title">Executive — B2B & B2C Channel Management</div>
+                <div class="job-company">Busy Bees Logistics Pvt. Ltd.</div>
+              </div>
+              <div class="job-period">Sep 2022 — Jan 2024</div>
+            </div>
+            <ul>
+              <li>Handled key client accounts, developed logistics channels and met sales targets.</li>
+            </ul>
+          </article>
+
+          <article class="job" role="listitem" tabindex="0">
+            <div class="job-head">
+              <div>
+                <div class="job-title">Marketing Executive — Edible Oils</div>
+                <div class="job-company">Karnataka Oil Federation / R O G E S U LTD</div>
+              </div>
+              <div class="job-period">Sep 2017 — May 2022</div>
+            </div>
+            <ul>
+              <li>Managed product sales across districts, improved channel reach and coordinated cooperative marketing.</li>
+            </ul>
+          </article>
+
+          <article class="job" role="listitem" tabindex="0">
+            <div class="job-head">
+              <div>
+                <div class="job-title">Sales & Development Manager — Bancassurance</div>
+                <div class="job-company">HDPC Life Ltd (Gulbarga)</div>
+              </div>
+              <div class="job-period">Oct 2015 — Sep 2017</div>
+            </div>
+            <ul>
+              <li>Worked with NBFC and MFI partners to drive insurance product sales.</li>
+            </ul>
+          </article>
+
+          <article class="job" role="listitem" tabindex="0">
+            <div class="job-head">
+              <div>
+                <div class="job-title">Sales & Collection Executive</div>
+                <div class="job-company">TVS Credit Services Ltd.</div>
+              </div>
+              <div class="job-period">Dec 2013 — Jun 2015</div>
+            </div>
+            <ul>
+              <li>Focused on loan recovery and customer acquisition.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="card revealable" aria-labelledby="skills-title">
+        <h2 id="skills-title">Key Skills</h2>
+        <div class="skills-grid">
+          <div class="skill">
+            <div class="skill-head"><span>Project Management & Team Leadership</span><span class="skill-percent">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="--pct:90%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><span>HR Training & Development</span><span class="skill-percent">82%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="--pct:82%"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-head"><span>Sales & Business Development</span><span class="skill-percent">88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="--pct:88%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="card revealable">
+        <h2>Education</h2>
+        <div class="edu">
+          <div class="degree">MBA — HR & Marketing</div>
+          <div class="school">RR College of Management & Computer Applications, Bangalore University</div>
+          <div class="info">Aggregate: 60.27%</div>
+
+          <div style="height:10px"></div>
+
+          <div class="degree">B.Sc — Physics, Chemistry, Mathematics</div>
+          <div class="school">MSJ Degree College, Gulbarga University — Jul 2009</div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="card contact" id="contactCard">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:mallikarjunkamlapurkar@gmail.com">mallikarjunkamlapurkar@gmail.com</a><br>Phone: <a href="tel:+918431265184">+91 84312 65184</a></p>
+        <div class="small-note">Press <kbd>Ctrl/Cmd + P</kbd> to print to PDF (print styles provided).</div>
+      </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+      <div>Built with ❤️ • Mobile-first, animated & accessible</div>
+      <div class="designer">Designed by Nagovss</div>
+    </footer>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contactTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="contactClose" aria-label="Close contact form">✕</button>
+      <h3 id="contactTitle">Get in touch</h3>
+      <p class="muted">Choose how you want to contact — email or WhatsApp quick message.</p>
+      <div class="modal-actions">
+        <a class="btn" id="modalEmail" href="mailto:mallikarjunkamlapurkar@gmail.com?subject=Hello">Email</a>
+        <a class="btn" id="modalWhats" href="https://wa.me/918431265184?text=Hi%20Mallikarjun" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
